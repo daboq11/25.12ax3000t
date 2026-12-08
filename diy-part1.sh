@@ -10,13 +10,7 @@
 # Description: OpenWrt DIY script part 1 (Before Update feeds)
 #
 
-# Uncomment a feed source
-#sed -i 's/^#\(.*helloworld\)/\1/' feeds.conf.default
-
-# Add a feed source
-#echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
-#echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
-#git clone https://github.com/gdy666/luci-app-lucky.git package/lucky
-#git clone https://github.com/sbwml/luci-app-openlist2 package/openlist
-
-echo "src-git adguardhome https://github.com/sirpdboy/luci-app-adguardhome.git" >> feeds.conf.default
+# 添加 AdGuardHome 源（若上游/feeds 已自带且冲突，可按需注释）
+if ! grep -q "luci-app-adguardhome" feeds.conf.default; then
+  echo "src-git adguardhome https://github.com/sirpdboy/luci-app-adguardhome.git" >> feeds.conf.default
+fi
