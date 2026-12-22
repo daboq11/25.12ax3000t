@@ -11,6 +11,6 @@
 #
 
 # 添加 AdGuardHome 源（若上游/feeds 已自带且冲突，可按需注释）
-if ! grep -q "luci-app-adguardhome" feeds.conf.default; then
-  echo "src-git adguardhome https://github.com/sirpdboy/luci-app-adguardhome.git" >> feeds.conf.default
-fi
+# if ! grep -q "luci-app-adguardhome" feeds.conf.default; then
+#   echo "src-git adguardhome https://github.com/sirpdboy/luci-app-adguardhome.git" >> feeds.conf.default
+# fi
